@@ -91,6 +91,10 @@ footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{display:block;color
 .adv{margin-top:14px;background:#fff;border-radius:12px;padding:12px 14px}.adv ol{margin:6px 0 0;padding-left:20px}
 .urg{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:700}.urg.fatal{background:var(--red);color:#fff}.urg.mid{background:#fff4dc;color:#8a5a00}.urg.low{background:var(--gbg);color:var(--grn)}
 @media(max-width:700px){.hh{grid-template-columns:1fr}}
+.evg{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:4px}.evg .drop{height:100%}
+@media(max-width:520px){.evg{grid-template-columns:1fr}}
+tr.wr td{background:var(--rbg)}td .chip{padding:2px 10px;font-size:12px}
+.stt small{display:block;font-size:12px;font-weight:400;margin-top:2px}
 </style>
 </head>
 <body>
@@ -105,9 +109,9 @@ footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{display:block;color
 <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.340 19a10 10 0 1 1 17.320 0"/></symbol>
+<symbol id="bar" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
-<symbol id="cam" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
 </defs></svg>
 
 <a class="sk" href="#det">Lewati ke konten</a>
@@ -121,18 +125,20 @@ footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{display:block;color
   <nav aria-label="Menu utama">
     <button data-t="home" aria-selected="true"><svg class="i"><use href="#shield"/></svg><span>Beranda</span></button>
     <button data-t="det" aria-selected="false"><svg class="i"><use href="#shield"/></svg><span>Deteksi</span></button>
+    <button data-t="eva" aria-selected="false"><svg class="i"><use href="#bar"/></svg><span>Evaluasi</span></button>
     <button data-t="wid" aria-selected="false"><svg class="i"><use href="#grid"/></svg><span>Widget</span></button>
     <button data-t="inf" aria-selected="false"><svg class="i"><use href="#info"/></svg><span>Tentang model</span></button>
   </nav>
 </header>
 
 <main>
-<section id="home" class="tab"><div class="hero"><div class="hh"><div><h1>Selamat datang di AI Accident Monitor</h1><p>Pak Polisi digital siap membantu memeriksa foto, video, atau kamera langsung, lalu memberi peringatan dan saran tindakan bila ada indikasi kecelakaan.</p>
+<section id="home" class="tab"><div class="hero"><div class="hh"><div><h1>Selamat datang di AI Accident Monitor</h1><p>Pak Polisi digital siap membantu memeriksa foto atau video, lalu memberi peringatan dan saran tindakan bila ada indikasi kecelakaan.</p>
 <div class="row"><button class="btn pri" data-go="det">Mulai deteksi</button><button class="btn" data-go="wid" style="background:#ffffff1f;color:#fff;border-color:#ffffff44">Buka widget</button></div></div>
 <div class="pol"><img src="polisi.png" alt="Maskot polisi" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><svg hidden viewBox="0 0 200 220" role="img" aria-label="Maskot polisi"><path d="M36 220c0-46 26-72 64-72s64 26 64 72z" fill="#1d4ed8"/><path d="M84 150l16 24 16-24z" fill="#fff"/><circle cx="130" cy="188" r="6" fill="#f2a516"/><circle cx="100" cy="96" r="42" fill="#ffd9b3"/><path d="M54 84c0-32 22-52 46-52s46 20 46 52z" fill="#0a1f44"/><rect x="44" y="80" width="112" height="12" rx="6" fill="#0a1f44"/><path d="M90 50h20l-10 17z" fill="#f2a516"/><circle cx="85" cy="102" r="4.500" fill="#0a1f44"/><circle cx="115" cy="102" r="4.500" fill="#0a1f44"/><path d="M86 120q14 13 28 0" stroke="#0a1f44" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 150l22-40 12 6-16 42z" fill="#ffd9b3"/></svg></div></div></div>
 <div class="stt"><div><b>404</b>video dari dataset TAD</div><div><b>7.014</b>frame untuk latih dan uji</div><div><b>0,76</b>AUC pada data test</div><div><b>0,84</b>precision pada data test</div></div>
 <h2 class="st" style="margin-top:28px">Pilih halaman</h2><div class="c3">
-<a class="card nv" href="#det" data-go="det"><svg class="i"><use href="#shield"/></svg><h3>Deteksi kecelakaan</h3><p class="mut">Foto, video, atau kamera langsung.</p></a>
+<a class="card nv" href="#det" data-go="det"><svg class="i"><use href="#shield"/></svg><h3>Deteksi kecelakaan</h3><p class="mut">Foto atau video jalan.</p></a>
+<a class="card nv" href="#eva" data-go="eva"><svg class="i"><use href="#bar"/></svg><h3>Evaluasi</h3><p class="mut">Uji banyak video berlabel, hitung recall dan precision.</p></a>
 <a class="card nv" href="#wid" data-go="wid"><svg class="i"><use href="#grid"/></svg><h3>Widget</h3><p class="mut">Panduan darurat, laporan insiden, jarak aman.</p></a>
 <a class="card nv" href="#inf" data-go="inf"><svg class="i"><use href="#info"/></svg><h3>Tentang model</h3><p class="mut">Angka evaluasi dan keterbatasan.</p></a></div>
 <section id="cara" class="sec"><h2 class="st">Cara kerja</h2><div class="c3">
@@ -160,12 +166,10 @@ footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{display:block;color
       <div class="seg" role="group" aria-label="Jenis berkas">
         <button data-m="img" aria-pressed="true"><svg class="i"><use href="#img"/></svg>Foto</button>
         <button data-m="vid" aria-pressed="false"><svg class="i"><use href="#vid"/></svg>Video</button>
-        <button data-m="cam" aria-pressed="false"><svg class="i"><use href="#cam"/></svg>Kamera</button>
       </div>
       <input class="vh" id="fi" type="file" accept="image/*">
       <label class="drop" for="fi"><svg class="i"><use href="#up"/></svg><span id="dt">Pilih atau seret foto jalan</span><span class="mut">Diproses di perangkat Anda, tidak diunggah ke server</span></label>
-      <div class="pv"><img id="im" alt="Foto yang dipilih" hidden><video id="vd" controls muted playsinline hidden></video><video id="cam" autoplay muted playsinline hidden></video></div>
-      <div class="row" id="cr2" hidden><button class="btn" id="cs"><svg class="i"><use href="#cam"/></svg><span id="cst">Nyalakan kamera</span></button><button class="btn" id="lv">Pantau langsung</button><span class="mut" id="lvs"></span></div>
+      <div class="pv"><img id="im" alt="Foto yang dipilih" hidden><video id="vd" controls muted playsinline hidden></video></div>
       <div class="row"><button class="btn pri" id="go" disabled><svg class="i"><use href="#shield"/></svg>Periksa sekarang</button><span class="mut" id="hint">Pilih berkas dulu.</span></div>
       <p class="mut" id="er" role="alert" style="color:var(--red)"></p>
       <div id="res" hidden></div>
@@ -184,6 +188,47 @@ footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{display:block;color
     </div>
   </div>
 </div>
+</section>
+
+<section id="eva" class="tab" hidden>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2><svg class="i"><use href="#bar"/></svg>Evaluasi pada video berlabel</h2>
+      <p class="mut">Pilih video yang jawabannya sudah Anda ketahui, lalu lihat seberapa sering model benar. Gunakan video dari folder test, bukan video yang dipakai melatih model. Setiap detik video diperiksa satu kali, jadi banyak video butuh beberapa menit.</p>
+      <div class="evg">
+        <div><input class="vh" id="eva-a" type="file" accept="video/*" multiple>
+          <label class="drop" for="eva-a" id="dz-a"><svg class="i"><use href="#warn"/></svg><span>Video kecelakaan</span><span class="mut" id="ec-acc">Belum ada video</span></label></div>
+        <div><input class="vh" id="eva-n" type="file" accept="video/*" multiple>
+          <label class="drop" for="eva-n" id="dz-n"><svg class="i"><use href="#chk"/></svg><span>Video normal</span><span class="mut" id="ec-nor">Belum ada video</span></label></div>
+      </div>
+      <details><summary>Video gagal dimuat?</summary><p class="mut">Browser hanya bisa memutar video H.264. Ubah dulu dengan ffmpeg:</p><pre>ffmpeg -i asli.mp4 -c:v libx264 -pix_fmt yuv420p -an -movflags +faststart baru.mp4</pre></details>
+      <div class="row"><button class="btn pri" id="ev-go" disabled><svg class="i"><use href="#bar"/></svg>Mulai evaluasi</button><button class="btn" id="ev-stop" hidden>Batalkan</button><button class="btn" id="ev-clear">Kosongkan</button><span class="mut" id="ev-hint"></span></div>
+      <p class="mut" id="ev-prog" role="status"></p>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2><svg class="i"><use href="#gauge"/></svg>Aturan penilaian</h2>
+      <label class="f" for="ev-thr">Ambang skor</label><input type="number" id="ev-thr" min="0" max="1" step="0.01">
+      <label class="f" for="ev-need">Frame berurutan minimal untuk peringatan</label><select id="ev-need"><option value="2">2 (sama seperti halaman Deteksi)</option><option value="1">1 (lebih sensitif)</option></select>
+      <p class="mut" style="margin:10px 0 0">Mengubah nilai ini langsung memperbarui hasil tanpa memproses ulang video.</p>
+    </div>
+    <div class="card">
+      <h3>Cara membaca hasil</h3>
+      <p class="mut" style="margin:0"><b>Recall</b>: dari semua video kecelakaan, berapa yang memicu peringatan. <b>Precision</b>: dari semua peringatan, berapa yang benar kecelakaan. Keduanya dihitung per video. Angka recall 0,36 di halaman Tentang model dihitung per frame, jadi tidak bisa dibandingkan langsung.</p>
+    </div>
+  </div>
+</div>
+<div id="ev-res" hidden style="margin-top:16px"><div class="card">
+  <h2><svg class="i"><use href="#list"/></svg>Hasil evaluasi</h2>
+  <div class="stt" id="ev-st"></div>
+  <h3>Tabel kebingungan per video</h3>
+  <div class="ew"><table id="ev-cm"></table></div>
+  <h3 style="margin-top:16px">Hasil tiap video</h3>
+  <div class="ew"><table id="ev-tb"></table></div>
+  <div class="row"><button class="btn" id="ev-cp">Salin hasil (CSV)</button></div>
+</div></div>
 </section>
 
 <section id="wid" class="tab" hidden>
@@ -241,7 +286,7 @@ footer h4{color:#fff;margin:0 0 10px;font-size:15px}footer a{display:block;color
 </main>
 <footer id="kontak"><div class="fw">
 <div><div class="brand" id="fbrand"></div><p>Sistem bantu deteksi kecelakaan dari kamera CCTV jalan tol. Dibuat sebagai prototipe tugas Kecerdasan Buatan.</p></div>
-<div><h4>Produk</h4><a href="#det" data-go="det">Deteksi kecelakaan</a><a href="#wid" data-go="wid">Widget darurat</a><a href="#inf" data-go="inf">Tentang model</a></div>
+<div><h4>Produk</h4><a href="#det" data-go="det">Deteksi kecelakaan</a><a href="#eva" data-go="eva">Evaluasi</a><a href="#wid" data-go="wid">Widget darurat</a><a href="#inf" data-go="inf">Tentang model</a></div>
 <div><h4>Bantuan</h4><a href="#cara" data-go="home">Cara kerja</a><a href="#faq" data-go="home">Pertanyaan umum</a><a href="#faq" data-go="home">Privasi data</a></div>
 <div><h4>Hubungi kami</h4><p>PT Jalan Aman Teknologi<br>Menara Navigasi Lt. 12, Jl. Contoh Raya No. 88<br>Tangerang 15111, Banten</p><p>Telepon: +62 21 5555 0142<br>Email: halo@accidentmonitor.example<br>Senin sampai Jumat, 08.00 sampai 17.00 WIB</p><p>Darurat 112, Polisi 110, Basarnas 115, Jasa Marga 14080</p></div></div>
 <div class="fb">© 2026 AI Accident Monitor. Alamat, telepon, dan email di atas fiktif (prototipe tugas kuliah).</div></footer>
@@ -254,12 +299,12 @@ const thr=()=>THR;
 function cp(t){navigator.clipboard&&navigator.clipboard.writeText(t);const e=$('#ts');e.hidden=false;clearTimeout(cp.h);cp.h=setTimeout(()=>e.hidden=true,2200)}
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 
-$$('nav button').forEach(b=>b.onclick=()=>{camOff();upd();$$('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t)});
-$$('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));camOff();
-  const c=mode==='cam';$('.drop').hidden=c;$('#cr2').hidden=!c;$('#fi').accept=mode==='img'?'image/*':'video/*';$('#dt').textContent=mode==='img'?'Pilih atau seret foto jalan':'Pilih atau seret video CCTV';
-  if(src)URL.revokeObjectURL(src);src=null;$('#im').hidden=$('#vd').hidden=$('#res').hidden=true;$('#cam').hidden=!c;$('#er').textContent='';upd()});
+$$('nav button').forEach(b=>b.onclick=()=>{upd();$$('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t)});
+$$('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#fi').accept=mode==='img'?'image/*':'video/*';$('#dt').textContent=mode==='img'?'Pilih atau seret foto jalan':'Pilih atau seret video CCTV';
+  if(src)URL.revokeObjectURL(src);src=null;$('#im').hidden=$('#vd').hidden=$('#res').hidden=true;$('#er').textContent='';upd()});
 
-function upd(){const ok=mode==='cam'?!!stream:!!src;$('#go').disabled=!(model&&ok);$('#hint').textContent=!model?'Model belum siap.':!ok?(mode==='cam'?'Nyalakan kamera dulu.':'Pilih berkas dulu.'):'Siap diperiksa.'}
+function upd(){const ok=!!src;$('#go').disabled=!(model&&ok);$('#hint').textContent=!model?'Model belum siap.':!ok?'Pilih berkas dulu.':'Siap diperiksa.';if(typeof evUpd==='function')evUpd()}
 function ms(c,t){const e=$('#ms');e.className='chip '+c;e.textContent=t}
 function chk(m){const s=m.inputs[0].shape,o=m.outputs[0].shape;if(s[1]!==224||s[2]!==224||s[3]!==3||o[o.length-1]!==1)throw Error('model harus berbentuk 224×224×3 menjadi 1 keluaran')}
 async function use(m,l){chk(m);tf.tidy(()=>m.predict(tf.zeros([1,224,224,3])));model=m;$('#tv').textContent=THR.toFixed(3).replace('.',',');ms('ok',l);upd()}
@@ -286,7 +331,6 @@ function seek(v,t){return new Promise(r=>{if(Math.abs(v.currentTime-t)<.001)retu
 $('#go').onclick=async()=>{$('#go').disabled=true;$('#res').hidden=true;$('#er').textContent='';
   try{
     if(mode==='img'){const im=$('#im');await im.decode();out([pred(im)],false)}
-    else if(mode==='cam'){fname='kamera langsung';out([pred($('#cam'))],false)}
     else{const v=$('#vd');v.pause();if(!(v.duration>0))throw Error('video belum siap, tunggu sebentar');
       const n=Math.min(60,Math.ceil(v.duration)),P=[];   // 1 frame/detik, maksimal 60 (seperti training)
       for(let t=0;t<n;t++){$('#hint').textContent='Menganalisis detik '+(t+1)+' dari '+n+'…';await seek(v,t);P.push(pred(v));await tf.nextFrame()}
@@ -294,7 +338,7 @@ $('#go').onclick=async()=>{$('#go').disabled=true;$('#res').hidden=true;$('#er')
   }catch(e){$('#er').textContent='Analisis gagal: '+e.message}
   upd()};
 
-function out(P,vid,live){const t=thr(),F=P.map(p=>p>=t),need=vid&&P.length>1?2:1;let run=0,hit=-1;
+function out(P,vid){const t=thr(),F=P.map(p=>p>=t),need=vid&&P.length>1?2:1;let run=0,hit=-1;
   F.forEach((f,i)=>{run=f?run+1:0;if(hit<0&&run>=need)hit=i-need+1});
   const k=F.filter(Boolean).length,mx=Math.max(...P),al=hit>=0,when=vid?' pada '+mmss(hit):'';
   rep=al?`PERINGATAN: indikasi kecelakaan terdeteksi${when} (berkas ${fname}, skor ${mx.toFixed(3)}, ambang ${t}). Waktu cek: ${new Date().toLocaleString('id-ID')}. Mohon verifikasi dan tangani segera.`:'';
@@ -307,7 +351,69 @@ function out(P,vid,live){const t=thr(),F=P.map(p=>p>=t),need=vid&&P.length>1?2:1
   +(al?adv(mx)+`<div class="row"><a class="btn dng" href="tel:112"><svg class="i"><use href="#tel"/></svg>Hubungi 112</a><button class="btn" id="cp">Salin laporan</button><button class="btn" id="gw">Panduan darurat</button></div>`:'');
   $$('.tl b').forEach(b=>b.onclick=()=>{$('#vd').currentTime=+b.dataset.t});
   if(al){$$('.tr').forEach(c=>c.onchange=urg);urg();$('#cp').onclick=()=>cp(rep);$('#gw').onclick=()=>$('[data-t=wid]').click();mkrep()}
-  if(!live)R.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  R.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+// evaluasi: banyak video berlabel (per video)
+const EV={acc:[],nor:[],rows:[],run:false,stop:false};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=x=>isFinite(x)?x.toFixed(2).replace('.',','):'–';
+$('#ev-thr').value=THR.toFixed(3);
+function evPick(k,files){if(EV.run)return;EV[k]=[...files].filter(f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name));
+  $('#ec-'+k).textContent=EV[k].length?EV[k].length+' video dipilih':'Belum ada video';evUpd()}
+$('#eva-a').onchange=e=>evPick('acc',e.target.files);$('#eva-n').onchange=e=>evPick('nor',e.target.files);
+[['a','acc'],['n','nor']].forEach(([s,k])=>{const d=$('#dz-'+s);d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();evPick(k,e.dataTransfer.files)}});
+function evUpd(){const n=EV.acc.length+EV.nor.length;$('#ev-go').disabled=EV.run||!model||!n;
+  $('#ev-hint').textContent=EV.run?'':!model?'Model belum siap.':!n?'Pilih video kecelakaan dan video normal dulu.':n+' video siap dievaluasi.'}
+function evLoad(f){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+  const u=URL.createObjectURL(f);let done=false,tm=0;
+  const fin=ok=>{if(done)return;done=true;clearTimeout(tm);if(ok)res({v,u});else{URL.revokeObjectURL(u);res(null)}};
+  tm=setTimeout(()=>fin(false),20000);
+  v.onloadeddata=()=>fin(v.duration>0&&isFinite(v.duration));v.onerror=()=>fin(false);v.src=u})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function evRun(){if(EV.run)return;EV.run=true;EV.stop=false;EV.rows=[];$('#ev-res').hidden=true;
+  $('#ev-stop').hidden=false;$('#ev-go').disabled=true;$('#ev-hint').textContent='';
+  const jobs=[...EV.acc.map(f=>[f,1]),...EV.nor.map(f=>[f,0])],tot=jobs.length;
+  for(let i=0;i<tot&&!EV.stop;i++){const [f,lab]=jobs[i],pre='Video '+(i+1)+' dari '+tot+': '+f.name;
+    $('#ev-prog').textContent=pre+' (memuat)';
+    const L=await evLoad(f);
+    if(!L){EV.rows.push({name:f.name,lab,P:null});continue}
+    const {v,u}=L,n=Math.min(60,Math.ceil(v.duration)),P=[];
+    try{for(let t=0;t<n&&!EV.stop;t++){$('#ev-prog').textContent=pre+' (detik '+(t+1)+' dari '+n+')';await Promise.race([seek(v,t),wait(8000)]);P.push(pred(v));await tf.nextFrame()}}catch(e){}
+    v.removeAttribute('src');v.load();URL.revokeObjectURL(u);
+    if(EV.stop)break;
+    EV.rows.push({name:f.name,lab,P:P.length?P:null})}
+  EV.run=false;$('#ev-stop').hidden=true;
+  $('#ev-prog').textContent=EV.stop?'Dibatalkan. Yang sudah selesai tetap dihitung.':'Selesai: '+EV.rows.length+' video diproses.';
+  evShow();evUpd()}
+function evVerdict(P,t,need){const nd=P.length>1?need:1;let run=0,hit=-1;
+  P.forEach((p,i)=>{run=p>=t?run+1:0;if(hit<0&&run>=nd)hit=i-nd+1});
+  return{al:hit>=0,hit,k:P.filter(p=>p>=t).length,mx:Math.max(...P)}}
+function evShow(){const rows=EV.rows;if(!rows.length){$('#ev-res').hidden=true;return}
+  let t=parseFloat($('#ev-thr').value);if(!(t>=0&&t<=1))t=THR;const need=+$('#ev-need').value;
+  let TP=0,FN=0,FP=0,TN=0,bad=0;const csv=[];
+  const trs=rows.map(r=>{const lb=r.lab?'Kecelakaan':'Normal';
+    if(!r.P){bad++;csv.push('"'+r.name.replace(/"/g,'""')+'",'+lb+',,,,gagal_dimuat,');
+      return '<tr><td>'+esc(r.name)+'</td><td>'+lb+'</td><td colspan="4">Gagal dimuat browser. Ubah ke H.264 dulu.</td></tr>'}
+    const d=evVerdict(r.P,t,need),ok=d.al===!!r.lab;
+    if(r.lab){d.al?TP++:FN++}else{d.al?FP++:TN++}
+    csv.push('"'+r.name.replace(/"/g,'""')+'",'+lb+','+d.mx.toFixed(3)+','+d.k+','+r.P.length+','+(d.al?'peringatan':'aman')+','+(ok?'benar':'salah'));
+    return '<tr class="'+(ok?'':'wr')+'"><td>'+esc(r.name)+'</td><td>'+lb+'</td><td>'+d.mx.toFixed(3).replace('.',',')+'</td><td>'+d.k+'/'+r.P.length+'</td><td>'+(d.al?'Peringatan':'Aman')+'</td><td><span class="chip '+(ok?'ok':'bad')+'">'+(ok?'Benar':'Salah')+'</span></td></tr>'}).join('');
+  const nA=TP+FN,nN=FP+TN,rec=TP/nA,pr=TP/(TP+FP),ac=(TP+TN)/(nA+nN);
+  $('#ev-st').innerHTML='<div><b>'+fmt(rec)+'</b>recall<small>'+TP+' dari '+nA+' video kecelakaan</small></div>'
+    +'<div><b>'+fmt(pr)+'</b>precision<small>'+TP+' dari '+(TP+FP)+' peringatan</small></div>'
+    +'<div><b>'+fmt(ac)+'</b>akurasi<small>'+(TP+TN)+' dari '+(nA+nN)+' video</small></div>'
+    +(bad?'<div><b>'+bad+'</b>video gagal dimuat<small>tidak ikut dihitung</small></div>':'');
+  $('#ev-cm').innerHTML='<tr><th></th><th>Peringatan muncul</th><th>Tidak ada peringatan</th></tr><tr><th>Video kecelakaan</th><td>'+TP+' (benar)</td><td>'+FN+' (terlewat)</td></tr><tr><th>Video normal</th><td>'+FP+' (alarm palsu)</td><td>'+TN+' (benar)</td></tr>';
+  $('#ev-tb').innerHTML='<tr><th>Video</th><th>Label asli</th><th>Skor tertinggi</th><th>Frame di atas ambang</th><th>Hasil model</th><th>Penilaian</th></tr>'+trs;
+  const f3=x=>isFinite(x)?x.toFixed(3):'';
+  EV.csv='video,label_asli,skor_tertinggi,frame_di_atas_ambang,total_frame,hasil_model,penilaian\n'+csv.join('\n')
+    +'\n\nambang,'+t+'\nframe_berurutan_minimal,'+need+'\nrecall,'+f3(rec)+'\nprecision,'+f3(pr)+'\nakurasi,'+f3(ac);
+  $('#ev-res').hidden=false}
+$('#ev-go').onclick=evRun;$('#ev-stop').onclick=()=>{EV.stop=true};
+$('#ev-thr').oninput=$('#ev-need').onchange=evShow;
+$('#ev-cp').onclick=()=>cp(EV.csv||'');
+$('#ev-clear').onclick=()=>{if(EV.run)return;EV.acc=[];EV.nor=[];EV.rows=[];$('#eva-a').value='';$('#eva-n').value='';
+  $('#ec-acc').textContent=$('#ec-nor').textContent='Belum ada video';$('#ev-res').hidden=true;$('#ev-prog').textContent='';evUpd()};
 
 // widget: panduan darurat
 $$('.ck input').forEach(c=>c.onchange=()=>$('#ckn').textContent=$$('.ck input:checked').length+' dari 5 langkah selesai');
@@ -325,15 +431,6 @@ function adv(mx){const lv=mx>=.8?'kuat':mx>=.5?'sedang':'lemah';return `<div cla
 function urg(){const [k,f,b]=$$('.tr').map(x=>x.checked),e=$('#urg');
   const r=k||f?['fatal','Darurat tinggi, berpotensi fatal. Telepon 112 sekarang dan minta ambulans (118/119)'+(f?' serta pemadam (113)':'')+'.']:b?['mid','Sedang. Lapor ke 112 dan Jasa Marga 14080, dan waspadai kemacetan atau kecelakaan susulan.']:['low','Belum tampak parah dari jawaban Anda. Tetap verifikasi di lokasi dan laporkan ke 112 atau Jasa Marga 14080.'];
   e.className='urg '+r[0];e.textContent=r[1]}
-let stream=null,liveT=null,streak=0,shown=false;
-function camOff(){clearInterval(liveT);liveT=null;streak=0;shown=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('#cam').srcObject=null;$('#cst').textContent='Nyalakan kamera';$('#lv').textContent='Pantau langsung';$('#lvs').textContent=''}
-$('#cs').onclick=async()=>{$('#er').textContent='';if(stream){camOff();upd();return}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const c=$('#cam');c.srcObject=stream;await c.play();$('#cst').textContent='Matikan kamera'}
-  catch(e){stream=null;$('#er').textContent='Kamera tidak dapat dibuka. Izinkan akses kamera di browser, atau pakai Foto atau Video.'}upd()};
-$('#lv').onclick=()=>{if(!model||!stream)return;if(liveT){clearInterval(liveT);liveT=null;$('#lv').textContent='Pantau langsung';$('#lvs').textContent='';return}
-  fname='kamera langsung';$('#lv').textContent='Hentikan pantauan';
-  liveT=setInterval(()=>{const p=pred($('#cam'));streak=p>=thr()?streak+1:0;$('#lvs').textContent='Skor langsung '+p.toFixed(2);
-    if(!streak)shown=false;if(streak>=2&&!shown){shown=true;out([p],false,true)}},1000)};
 function go(t,h){$('nav [data-t='+t+']').click();const el=h&&h[0]==='#'&&h.length>1&&$(h);el&&!el.classList.contains('tab')?el.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'})}
 $('header .brand').style.cursor='pointer';$('header .brand').onclick=()=>go('home');
 $('#fbrand').innerHTML=$('header .brand').innerHTML;
