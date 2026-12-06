@@ -305,6 +305,21 @@ tr.wr td{background:var(--rbg)}td .chip{padding:2px 10px;font-size:12px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let model=null,mode='img',src=null,fname='',rep='',THR=window.MODEL_THR||.325;
 const thr=()=>THR;
+// hasil test tersimpan (dari laporan): dipakai bila evaluasi belum dijalankan di halaman ini
+const TF={tp:112,fn:200,fp:22,tn:330},TV={tp:9,fn:7,fp:3,tn:13};
+const pctT=x=>Math.round(x*100)+'%';
+function evStats(){
+  const rows=(typeof EV!=='undefined'&&EV.rows||[]).filter(r=>r.P);
+  if(rows.some(r=>r.lab)&&rows.some(r=>!r.lab)){
+    let t=parseFloat($('#ev-thr').value);if(!(t>=0&&t<=1))t=THR;const need=+$('#ev-need').value||2;
+    const v={tp:0,fn:0,fp:0,tn:0},f={tp:0,fn:0,fp:0,tn:0};
+    rows.forEach(r=>{const d=evVerdict(r.P,t,need),a=r.P.filter(p=>p>=t).length,b=r.P.length-a;
+      if(r.lab){d.al?v.tp++:v.fn++;f.tp+=a;f.fn+=b}else{d.al?v.fp++:v.tn++;f.fp+=a;f.tn+=b}});
+    return{live:true,v,f}}
+  return{live:false,v:TV,f:TF}}
+function evMsg(vid){const S=evStats(),a=vid?S.v:S.f,n=a.tp+a.fn,tot=n+a.fp+a.tn,src=S.live?' (dihitung dari evaluasi yang baru dijalankan)':'';
+  return vid?`Pada ${tot} video test, peringatan muncul di ${a.tp} dari ${n} video kecelakaan (${pctT(a.tp/n)})${src}`
+    :`Pada ${tot} frame test, model hanya menemukan ${pctT(a.tp/n)} frame kecelakaan (${a.tp} dari ${n})${src}`}
 function cp(t){navigator.clipboard&&navigator.clipboard.writeText(t);const e=$('#ts');e.hidden=false;clearTimeout(cp.h);cp.h=setTimeout(()=>e.hidden=true,2200)}
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 
@@ -352,7 +367,7 @@ function out(P,vid){const t=thr(),F=P.map(p=>p>=t),need=vid&&P.length>1?2:1;let 
   const k=F.filter(Boolean).length,mx=Math.max(...P),al=hit>=0,when=vid?' pada '+mmss(hit):'';
   rep=al?`PERINGATAN: indikasi kecelakaan terdeteksi${when} (berkas ${fname}, skor ${mx.toFixed(3)}, ambang ${t.toFixed(3).replace('.',',')}). Waktu cek: ${new Date().toLocaleString('id-ID')}. Mohon verifikasi dan tangani segera.`:'';
   const msg=al?`Segera verifikasi kondisi jalan dan hubungi layanan darurat. Kecelakaan perlu ditangani secepatnya.${vid?' Indikasi pertama pada '+mmss(hit)+'.':''}`
-    :`${k?`Skor tertinggi ${mx.toFixed(3)}. ${k} frame sempat melewati ambang ${t.toFixed(3).replace('.',',')} tetapi tidak berurutan, tinjau manual`:`Skor tertinggi ${mx.toFixed(3)} di bawah ambang ${t.toFixed(3).replace('.',',')}`}. ${vid?'Pada 32 video test, peringatan muncul di 9 dari 16 video kecelakaan (recall 0,56)':'Pada data uji, model hanya menemukan sekitar 36% frame kecelakaan'}, jadi hasil ini bukan jaminan jalan aman.`;
+    :`${k?`Skor tertinggi ${mx.toFixed(3)}. ${k} frame sempat melewati ambang ${t.toFixed(3).replace('.',',')} tetapi tidak berurutan, tinjau manual`:`Skor tertinggi ${mx.toFixed(3)} di bawah ambang ${t.toFixed(3).replace('.',',')}`}. ${evMsg(vid)}, jadi hasil ini bukan jaminan jalan aman.`;
   const R=$('#res');R.hidden=false;R.className='res '+(al?'bad':'ok');
   R.innerHTML=`<div class="rh"><svg class="i big"><use href="#${al?'warn':'chk'}"/></svg><div><h2>${al?'Peringatan: kemungkinan terjadi kecelakaan':'Tidak ada indikasi kecelakaan terdeteksi'}</h2><p>${msg}</p></div></div>`
   +(vid?`<div class="tl" aria-label="Skor per detik">${P.map((p,i)=>`<b class="${F[i]?'f':''}" data-t="${i}" title="${mmss(i)} skor ${p.toFixed(2)}" style="height:${Math.max(3,p*100)}%"></b>`).join('')}<i style="bottom:${t*100}%"></i></div><p class="mut" style="margin:0">Klik batang untuk melompat ke detik tersebut. Garis putus-putus = ambang.</p>`:'')
